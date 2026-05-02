@@ -1,118 +1,150 @@
-# MedPredict — Previsione della Progressione del Diabete
+# 🏥 MedPredict: Clinical Decision Support & Explainable AI in Healthcare
 
-![Python](https://img.shields.io/badge/Python-3.8+-3776AB?logo=python&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)
-![R2](https://img.shields.io/badge/R²-0.45-blue)
-![Lasso](https://img.shields.io/badge/Feature%20Selection-Lasso-green)
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.8+-3776AB?logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/scikit--learn-ML--Lifecycle-F7931E?logo=scikitlearn&logoColor=white" alt="scikit-learn" />
+  <img src="https://img.shields.io/badge/Lasso-Feature--Selection-green" alt="Lasso" />
+  <img src="https://img.shields.io/badge/R²-0.45-blue" alt="R2" />
+  <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License" />
+</p>
 
-## Panoramica
+**MedPredict** è un sistema di analisi predittiva applicato al dominio clinico, focalizzato sulla modellazione della progressione del diabete. Il progetto dimostra un approccio metodologico rigoroso basato su **Explainable AI (XAI)**, dove l'interpretabilità clinica del modello ha la priorità assoluta. Attraverso tecniche di regolarizzazione **Lasso**, il sistema identifica i biomarcatori chiave, fornendo uno strumento di supporto alle decisioni mediche (Clinical Decision Support) solido e spiegabile.
 
-Modello di regressione per la previsione della progressione del diabete a un anno dalla valutazione basale, su 442 pazienti (dataset scikit-learn). La selezione delle feature via Lasso riduce da 10 a 3 predittori chiave; il modello finale è confrontato con Ridge, Lasso completo e Random Forest, risultando il migliore per interpretabilità con R²=0.45.
+## 🏢 Valore Enterprise & Settori di Applicazione
 
-Approccio statistico rigoroso e interpretabile per clinical decision support, healthcare analytics e qualsiasi contesto dove la spiegabilità del modello è requisito primario rispetto alla massima accuracy.
-
-## Valore Enterprise
-
-| Settore / Azienda | Rilevanza |
+| Settore / Ambito | Rilevanza & Benefici |
 |-------------------|-----------|
-| Healthcare & Pharma | Clinical decision support, patient stratification |
-| IT Consulting (Accenture, NTT Data) | ML interpretabile per regulated industries |
-| Insurance | Risk scoring su dati clinici e anamnestici |
-| Engineering Informatica | Integrazione modelli predittivi in sistemi sanitari |
-
-## Risultati — Confronto Modelli
-
-| Modello | Feature | R² | MSE |
-|---------|---------|-----|-----|
-| **Linear Regression (selezionato)** | **3 (bmi, s5, bp)** | **0.45** | **2891** |
-| Ridge Regression | 10 (tutte) | 0.43 | 2983 |
-| Lasso Regression | 10 (tutte) | 0.41 | 3104 |
-| Random Forest | 10 (tutte) | 0.39 | 3201 |
-
-R²=0.45 con soli 3 predittori su 442 pazienti è un baseline solido e interpretabile. In contesto clinico, la spiegabilità del modello supera il margine di accuracy: il medico deve capire perché il modello predice quello che predice.
-
-## Feature Selezionate (Lasso)
-
-| Feature | Descrizione | Effetto |
-|---------|-------------|---------|
-| `bmi` | Indice di massa corporea | Predittore più forte (positivo) |
-| `s5` | Log trigliceridi sierici | Forte correlazione positiva |
-| `bp` | Pressione arteriosa media | Correlazione positiva moderata |
-
-## Workflow
-
-1. **EDA** — distribuzioni, matrice di correlazione, scatter plots
-2. **Feature selection** — Lasso azzera 7 su 10 coefficienti
-3. **Training** — Regressione Lineare su 3 feature selezionate
-4. **Valutazione** — MSE e R² su test set held-out
-5. **Confronto** — Ridge, Lasso full, RandomForest su feature complete
-6. **Export** — modello serializzato in `diabetes_model.pkl`
-
-## Setup
-
-```bash
-git clone https://github.com/sylver86/10-medpredict-progressione-diabete-ml.git
-cd 10-medpredict-progressione-diabete-ml
-pip install -r requirements.txt
-jupyter notebook notebooks/
-```
-
-## Struttura Repository
-
-```
-10-medpredict-progressione-diabete-ml/
-├── notebooks/
-│   └── Progetto MedPredict_ Previsione della Progressione del Diabete.ipynb
-├── requirements.txt
-└── README.md
-```
-
-## Stack Tecnologico
-
-`Python 3.8+` · `scikit-learn` · `pandas` · `Matplotlib` · `Seaborn` · `pickle`
+| **Healthcare & Digital Health** | Supporto diagnostico e stratificazione del rischio per pazienti cronici, facilitando interventi preventivi personalizzati. |
+| **Pharmaceuticals (Life Sciences)** | Identificazione di biomarcatori rilevanti durante le fasi di analisi dei dati clinici (Clinical Trials). |
+| **Health Insurance** | Valutazione del rischio a lungo termine basata su parametri clinici oggettivi per la personalizzazione delle polizze sanitarie. |
+| **Public Health & Policy** | Analisi epidemiologica dei fattori di rischio su scala di popolazione per il design di campagne di prevenzione. |
 
 ---
 
+## 🎯 Executive Summary & Valore di Business
+MedPredict risolve il problema della "scatola nera" nell'IA sanitaria, garantendo che ogni previsione possa essere ricondotta a parametri fisiologici chiari e misurabili.
+
+### 🏛️ 1. Selezione Feature via Lasso (Interpretabilità)
+* **Riduzione della Complessità:** Utilizzando la regolarizzazione Lasso (Least Absolute Shrinkage and Selection Operator), il modello è in grado di azzerare automaticamente i coefficienti delle variabili non significative, riducendo il set da 10 a 3 predittori critici.
+* **Biomarcatori Chiave:** Il processo ha identificato nel BMI (indice di massa corporea), s5 (livelli di trigliceridi) e bp (pressione arteriosa) i driver principali della progressione della malattia, allineandosi con la letteratura medica consolidata.
+
+### 🤖 2. Benchmark e Rigore Statistico
+* **Confronto Multi-Modello:** Valutazione comparativa tra Regressione Lineare (baseline), Ridge, Lasso completo e Random Forest.
+* **Ottimizzazione del Compromesso:** Nonostante i modelli non lineari (Random Forest) possano offrire performance marginalmente superiori in altri contesti, la Regressione Lineare su feature selezionate è stata scelta per la sua trasparenza e facilità di audit, requisiti fondamentali nelle *Regulated Industries*.
+
+### ⚙️ 3. Pipeline MLOps Ready
+* **Data Sanitization:** Trattamento di dati clinici pre-processati (standardizzazione) per garantire la stabilità dei coefficienti di regressione.
+* **Model Serialization:** Esportazione del modello finalizzato tramite `pickle` per l'integrazione in applicazioni web mediche o dashboard per specialisti.
+
 ---
 
-# MedPredict — Diabetes Progression Prediction 🇬🇧
+## 🏗️ Architettura del Workflow Analitico
 
-![Python](https://img.shields.io/badge/Python-3.8+-3776AB?logo=python&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)
-![R2](https://img.shields.io/badge/R²-0.45-blue)
+```mermaid
+graph TD
+    subgraph "Data Ingestion"
+        RAW[("🩺 Clinical Dataset<br/>(442 Patients)")]
+    end
 
-## Overview
+    subgraph "Exploratory Data Analysis"
+        COR["📊 Correlation Matrices"]
+        SCT["📈 Scatter Plots<br/>(Physiological Trends)"]
+    end
 
-Regression model predicting diabetes progression at one year from clinical baseline, using 442 patients (scikit-learn dataset). Lasso feature selection reduces from 10 to 3 key predictors; the final model is benchmarked against Ridge, full Lasso, and Random Forest — winning on interpretability with R²=0.45.
+    subgraph "Feature Selection (XAI)"
+        LAS["🪄 Lasso Regularization<br/>(Sparse Model Induction)"]
+        K3["✅ Selection of 3 Key Predictors<br/>(BMI, s5, BP)"]
+    end
 
-In clinical contexts, model explainability outweighs marginal accuracy gains: a clinician must understand why a prediction is made.
+    subgraph "Model Training & Benchmarking"
+        direction LR
+        LRM["Linear Regression"]
+        RRG["Ridge Regression"]
+        RF["Random Forest"]
+    end
 
-## Results — Model Comparison
+    subgraph "Clinical Validation"
+        MET["📈 Metrics: R² / MSE"]
+        XAI["💡 Clinical Explainability"]
+    end
 
-| Model | Features | R² | MSE |
-|-------|---------|-----|-----|
-| **Linear Regression (selected)** | **3 (bmi, s5, bp)** | **0.45** | **2891** |
-| Ridge Regression | 10 (all) | 0.43 | 2983 |
-| Lasso Regression | 10 (all) | 0.41 | 3104 |
-| Random Forest | 10 (all) | 0.39 | 3201 |
+    RAW --> COR --> SCT
+    SCT --> LAS --> K3
+    K3 --> LRM & RRG & RF
+    LRM & RRG & RF --> MET
+    MET --> XAI
 
-## Selected Features (Lasso)
+    style RAW fill:#339af0,color:#fff
+    style LAS fill:#be4bdb,color:#fff
+    style XAI fill:#2ecc71,color:#fff
+```
 
-| Feature | Description | Effect |
-|---------|-------------|--------|
-| `bmi` | Body Mass Index | Strongest positive predictor |
-| `s5` | Log serum triglycerides | Strong positive correlation |
-| `bp` | Average blood pressure | Moderate positive correlation |
+## 🛠️ Stack Tecnologico
 
-## Setup
+| Layer | Tecnologia | Ruolo |
+|:------|:-----------|:-----|
+| 🐍 **Language** | Python 3.8+ | Core development |
+| 🤖 **ML Framework** | scikit-learn | Linear models & Regularization |
+| 🐼 **Data Ops** | pandas / NumPy | Medical data structuring |
+| 📈 **Visualization** | Seaborn / Matplotlib | Statistical plotting |
+| 📦 **Storage** | pickle | Model persistence |
+
+## 🚀 Setup
 
 ```bash
+# Clone
 git clone https://github.com/sylver86/10-medpredict-progressione-diabete-ml.git
 cd 10-medpredict-progressione-diabete-ml
+
+# Install
 pip install -r requirements.txt
+
+# Run
 jupyter notebook notebooks/
 ```
 
-## Technologies
+<br><br>
 
-`Python 3.8+` · `scikit-learn` · `pandas` · `Matplotlib` · `Seaborn` · `pickle`
+*Progettato e sviluppato da Eugenio Pasqua.*
+
+---
+
+# 🇬🇧 ENGLISH VERSION
+
+# 🏥 MedPredict: Clinical Decision Support & Explainable AI in Healthcare
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.8+-3776AB?logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/scikit--learn-ML--Lifecycle-F7931E?logo=scikitlearn&logoColor=white" alt="scikit-learn" />
+  <img src="https://img.shields.io/badge/R²-0.45-blue" alt="R2" />
+</p>
+
+**MedPredict** is a predictive analytics system applied to the clinical domain, focused on modeling diabetes progression. The project demonstrates a rigorous methodological approach based on **Explainable AI (XAI)**, where model clinical interpretability is the top priority. Through **Lasso** regularization techniques, the system identifies key biomarkers, providing a solid and explainable Clinical Decision Support tool.
+
+## 🏢 Enterprise Value & Application Sectors
+
+| Sector / Domain | Relevance & Benefits |
+|-------------------|-----------|
+| **Healthcare** | Diagnostic support and risk stratification for chronic patients, enabling personalized preventive interventions. |
+| **Pharmaceuticals** | Identification of relevant biomarkers during clinical trial data analysis. |
+| **Regulated Industries** | Meeting transparency requirements for AI models in critical decision-making sectors. |
+
+---
+
+## 🏗️ Analytical Workflow Architecture
+
+```mermaid
+graph TD
+    RAW[("🩺 Clinical Data")] --> EDA["🔍 Exploratory Analysis"]
+    EDA --> LAS["🪄 Lasso Selection<br/>(XAI Approach)"]
+    LAS --> ML["🧠 Model Benchmarking"]
+    ML --> XAI["💡 Clinical Insights<br/>(Explainable Output)"]
+```
+
+## 🧰 Technology Stack
+
+`Python 3.8+` · `scikit-learn` · `pandas` · `Matplotlib` · `Seaborn`
+
+<br><br>
+
+*Designed and developed by Eugenio Pasqua.*
